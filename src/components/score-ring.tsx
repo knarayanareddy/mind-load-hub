@@ -27,7 +27,10 @@ export function ScoreRing({
   const color = inFlow ? "var(--flow)" : LEVEL_COLORS[level];
 
   return (
-    <div className="relative inline-flex items-center justify-center" style={{ width: size, height: size }}>
+    <div
+      className="relative inline-flex items-center justify-center"
+      style={{ width: size, height: size }}
+    >
       <svg width={size} height={size} className="-rotate-90">
         <circle
           cx={size / 2}
@@ -50,7 +53,9 @@ export function ScoreRing({
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="font-display text-4xl font-semibold tabular-nums">{Math.round(score)}</span>
+        <span className="font-display text-4xl font-semibold tabular-nums">
+          {Math.round(score)}
+        </span>
         <span
           className={cn(
             "mt-1 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider",

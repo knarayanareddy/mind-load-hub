@@ -9,41 +9,41 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AuthenticatedTeamRouteImport } from './routes/_authenticated/team'
-import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
-import { Route as AuthenticatedInterventionsRouteImport } from './routes/_authenticated/interventions'
-import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as AuthenticatedAlertsRouteImport } from './routes/_authenticated/alerts'
-import { Route as ApiPublicIngestSlackRouteImport } from './routes/api/public/ingest.slack'
-import { Route as ApiPublicIngestJiraRouteImport } from './routes/api/public/ingest.jira'
-import { Route as ApiPublicIngestGithubRouteImport } from './routes/api/public/ingest.github'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedInterventionsRouteImport } from './routes/_authenticated/interventions'
+import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
+import { Route as AuthenticatedTeamRouteImport } from './routes/_authenticated/team'
 import { Route as ApiPublicIngestCalendarRouteImport } from './routes/api/public/ingest.calendar'
+import { Route as ApiPublicIngestGithubRouteImport } from './routes/api/public/ingest.github'
+import { Route as ApiPublicIngestJiraRouteImport } from './routes/api/public/ingest.jira'
+import { Route as ApiPublicIngestSlackRouteImport } from './routes/api/public/ingest.slack'
 
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedRoute = AuthenticatedRouteImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedTeamRoute = AuthenticatedTeamRouteImport.update({
-  id: '/team',
-  path: '/team',
+const AuthenticatedAlertsRoute = AuthenticatedAlertsRouteImport.update({
+  id: '/alerts',
+  path: '/alerts',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
-const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
 const AuthenticatedInterventionsRoute =
@@ -52,24 +52,19 @@ const AuthenticatedInterventionsRoute =
     path: '/interventions',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
-const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
+const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
-const AuthenticatedAlertsRoute = AuthenticatedAlertsRouteImport.update({
-  id: '/alerts',
-  path: '/alerts',
+const AuthenticatedTeamRoute = AuthenticatedTeamRouteImport.update({
+  id: '/team',
+  path: '/team',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
-const ApiPublicIngestSlackRoute = ApiPublicIngestSlackRouteImport.update({
-  id: '/api/public/ingest/slack',
-  path: '/api/public/ingest/slack',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiPublicIngestJiraRoute = ApiPublicIngestJiraRouteImport.update({
-  id: '/api/public/ingest/jira',
-  path: '/api/public/ingest/jira',
+const ApiPublicIngestCalendarRoute = ApiPublicIngestCalendarRouteImport.update({
+  id: '/api/public/ingest/calendar',
+  path: '/api/public/ingest/calendar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicIngestGithubRoute = ApiPublicIngestGithubRouteImport.update({
@@ -77,9 +72,14 @@ const ApiPublicIngestGithubRoute = ApiPublicIngestGithubRouteImport.update({
   path: '/api/public/ingest/github',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPublicIngestCalendarRoute = ApiPublicIngestCalendarRouteImport.update({
-  id: '/api/public/ingest/calendar',
-  path: '/api/public/ingest/calendar',
+const ApiPublicIngestJiraRoute = ApiPublicIngestJiraRouteImport.update({
+  id: '/api/public/ingest/jira',
+  path: '/api/public/ingest/jira',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicIngestSlackRoute = ApiPublicIngestSlackRouteImport.update({
+  id: '/api/public/ingest/slack',
+  path: '/api/public/ingest/slack',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -179,11 +179,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -193,32 +193,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/team': {
-      id: '/_authenticated/team'
-      path: '/team'
-      fullPath: '/team'
-      preLoaderRoute: typeof AuthenticatedTeamRouteImport
-      parentRoute: typeof AuthenticatedRoute
-    }
-    '/_authenticated/settings': {
-      id: '/_authenticated/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof AuthenticatedSettingsRouteImport
-      parentRoute: typeof AuthenticatedRoute
-    }
-    '/_authenticated/interventions': {
-      id: '/_authenticated/interventions'
-      path: '/interventions'
-      fullPath: '/interventions'
-      preLoaderRoute: typeof AuthenticatedInterventionsRouteImport
+    '/_authenticated/alerts': {
+      id: '/_authenticated/alerts'
+      path: '/alerts'
+      fullPath: '/alerts'
+      preLoaderRoute: typeof AuthenticatedAlertsRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
     '/_authenticated/dashboard': {
@@ -228,25 +214,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
-    '/_authenticated/alerts': {
-      id: '/_authenticated/alerts'
-      path: '/alerts'
-      fullPath: '/alerts'
-      preLoaderRoute: typeof AuthenticatedAlertsRouteImport
+    '/_authenticated/interventions': {
+      id: '/_authenticated/interventions'
+      path: '/interventions'
+      fullPath: '/interventions'
+      preLoaderRoute: typeof AuthenticatedInterventionsRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
-    '/api/public/ingest/slack': {
-      id: '/api/public/ingest/slack'
-      path: '/api/public/ingest/slack'
-      fullPath: '/api/public/ingest/slack'
-      preLoaderRoute: typeof ApiPublicIngestSlackRouteImport
-      parentRoute: typeof rootRouteImport
+    '/_authenticated/settings': {
+      id: '/_authenticated/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof AuthenticatedSettingsRouteImport
+      parentRoute: typeof AuthenticatedRoute
     }
-    '/api/public/ingest/jira': {
-      id: '/api/public/ingest/jira'
-      path: '/api/public/ingest/jira'
-      fullPath: '/api/public/ingest/jira'
-      preLoaderRoute: typeof ApiPublicIngestJiraRouteImport
+    '/_authenticated/team': {
+      id: '/_authenticated/team'
+      path: '/team'
+      fullPath: '/team'
+      preLoaderRoute: typeof AuthenticatedTeamRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/api/public/ingest/calendar': {
+      id: '/api/public/ingest/calendar'
+      path: '/api/public/ingest/calendar'
+      fullPath: '/api/public/ingest/calendar'
+      preLoaderRoute: typeof ApiPublicIngestCalendarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/ingest/github': {
@@ -256,11 +249,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicIngestGithubRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/ingest/calendar': {
-      id: '/api/public/ingest/calendar'
-      path: '/api/public/ingest/calendar'
-      fullPath: '/api/public/ingest/calendar'
-      preLoaderRoute: typeof ApiPublicIngestCalendarRouteImport
+    '/api/public/ingest/jira': {
+      id: '/api/public/ingest/jira'
+      path: '/api/public/ingest/jira'
+      fullPath: '/api/public/ingest/jira'
+      preLoaderRoute: typeof ApiPublicIngestJiraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/ingest/slack': {
+      id: '/api/public/ingest/slack'
+      path: '/api/public/ingest/slack'
+      fullPath: '/api/public/ingest/slack'
+      preLoaderRoute: typeof ApiPublicIngestSlackRouteImport
       parentRoute: typeof rootRouteImport
     }
   }

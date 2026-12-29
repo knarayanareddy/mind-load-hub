@@ -1,5 +1,15 @@
 import { Link, createFileRoute, redirect } from "@tanstack/react-router";
-import { Activity, ArrowRight, Brain, Calendar, GitPullRequest, MessageSquare, Shield, Sparkles, Zap } from "lucide-react";
+import {
+  Activity,
+  ArrowRight,
+  Brain,
+  Calendar,
+  GitPullRequest,
+  MessageSquare,
+  Shield,
+  Sparkles,
+  Zap,
+} from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -65,9 +75,9 @@ function LandingPage() {
             <span className="text-primary">Prevent burnout.</span>
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base text-muted-foreground sm:text-lg">
-            Cognitive Load Balancer reads calendar, Slack, GitHub, and Jira signals to
-            measure real-time cognitive load — then triggers focus blocks, DND, and
-            meeting buffers before your team hits the wall.
+            Cognitive Load Balancer reads calendar, Slack, GitHub, and Jira signals to measure
+            real-time cognitive load — then triggers focus blocks, DND, and meeting buffers before
+            your team hits the wall.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Button asChild size="lg">
@@ -144,9 +154,21 @@ function LandingPage() {
         <div className="mx-auto max-w-5xl px-4">
           <div className="grid gap-8 lg:grid-cols-3">
             {[
-              { n: "01", t: "Connect", d: "Wire Slack, GitHub, Jira, and Calendar via webhook ingestors." },
-              { n: "02", t: "Measure", d: "A weighted 0–100 score is computed across five dimensions every time a signal lands." },
-              { n: "03", t: "Intervene", d: "Lovable AI proposes empathetic, contextual actions — apply or dismiss in one tap." },
+              {
+                n: "01",
+                t: "Connect",
+                d: "Wire Slack, GitHub, Jira, and Calendar via webhook ingestors.",
+              },
+              {
+                n: "02",
+                t: "Measure",
+                d: "A weighted 0–100 score is computed across five dimensions every time a signal lands.",
+              },
+              {
+                n: "03",
+                t: "Intervene",
+                d: "Lovable AI proposes empathetic, contextual actions — apply or dismiss in one tap.",
+              },
             ].map((s) => (
               <div key={s.n}>
                 <p className="font-display text-sm font-semibold text-primary">{s.n}</p>

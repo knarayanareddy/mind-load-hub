@@ -33,37 +33,39 @@ export const getDashboard = createServerFn({ method: "GET" })
     // Guarantee a profile exists before any downstream query.
     const profile = await ensureProfileForUser(context.userId);
 
-    const [profileRes, latestScoreRes, scoreHistoryRes, latestSnapshotRes, interventionsRes, alertsRes] =
-      await Promise.all([
-        Promise.resolve({ data: profile }),
-        supabase
-          .from("cl_scores")
-          .select("*")
-          .order("computed_at", { ascending: false })
-          .limit(1)
-          .maybeSingle(),
-        supabase
-          .from("cl_scores")
-          .select("*")
-          .order("computed_at", { ascending: false })
-          .limit(30),
-        supabase
-          .from("signal_snapshots")
-          .select("*")
-          .order("captured_at", { ascending: false })
-          .limit(1)
-          .maybeSingle(),
-        supabase
-          .from("interventions")
-          .select("*")
-          .order("created_at", { ascending: false })
-          .limit(10),
-        supabase
-          .from("manager_alerts")
-          .select("*")
-          .order("created_at", { ascending: false })
-          .limit(10),
-      ]);
+    const [
+      profileRes,
+      latestScoreRes,
+      scoreHistoryRes,
+      latestSnapshotRes,
+      interventionsRes,
+      alertsRes,
+    ] = await Promise.all([
+      Promise.resolve({ data: profile }),
+      supabase
+        .from("cl_scores")
+        .select("*")
+        .order("computed_at", { ascending: false })
+        .limit(1)
+        .maybeSingle(),
+      supabase.from("cl_scores").select("*").order("computed_at", { ascending: false }).limit(30),
+      supabase
+        .from("signal_snapshots")
+        .select("*")
+        .order("captured_at", { ascending: false })
+        .limit(1)
+        .maybeSingle(),
+      supabase
+        .from("interventions")
+        .select("*")
+        .order("created_at", { ascending: false })
+        .limit(10),
+      supabase
+        .from("manager_alerts")
+        .select("*")
+        .order("created_at", { ascending: false })
+        .limit(10),
+    ]);
 
     return {
       profile: profileRes.data,
@@ -78,7 +80,7 @@ export const getDashboard = createServerFn({ method: "GET" })
 /** Records a new signal snapshot and computes + stores a fresh score. */
 export const ingestSignal = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input) => SignalSchema.parse(input))
+  .validator((input) => SignalSchema.parse(input))
   .handler(async ({ data, context }) => {
     const { supabase } = context;
 
@@ -259,7 +261,7 @@ export const seedDemoData = createServerFn({ method: "POST" })
         // Retrieve and check all existing auth users to prevent duplicates
         const { data: usersData } = await supabaseAdmin.auth.admin.listUsers();
         const existingUser = usersData?.users.find((u) => u.email === report.email);
-        
+
         let userId: string;
         if (existingUser) {
           userId = existingUser.id;
@@ -432,7 +434,7 @@ export const seedDemoData = createServerFn({ method: "POST" })
             alert_level: "HIGH",
             alert_message: `${report.display_name} has completed 12 days without a recovery break. Sentiment in communications is showing a Degrading trend.`,
             is_read: false,
-          }
+          },
         ]);
 
         // Add some past interventions showing skipped deep blocks
@@ -446,7 +448,7 @@ export const seedDemoData = createServerFn({ method: "POST" })
             outcome_details: "Auto-focus block was overridden due to emergency incident response",
             cl_score_before: 82,
             cl_score_after: 85,
-          }
+          },
         ]);
       } else if (report.stressPattern === "MODERATE") {
         // A successful buffer intervention for Sarah
@@ -460,7 +462,7 @@ export const seedDemoData = createServerFn({ method: "POST" })
             outcome_details: "Inserted 15-minute buffers before afternoon sync calls",
             cl_score_before: 62,
             cl_score_after: 54,
-          }
+          },
         ]);
       }
     }
@@ -471,7 +473,7 @@ export const seedDemoData = createServerFn({ method: "POST" })
 /** Updates the user's privacy / consent level. */
 export const updateConsent = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input) =>
+  .validator((input) =>
     z
       .object({
         consent_level: z.enum(["MINIMAL", "BASIC", "FULL"]),
@@ -487,10 +489,7 @@ export const updateConsent = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     const { supabase } = context;
-    const { error } = await supabase
-      .from("profiles")
-      .update(data)
-      .eq("user_id", context.userId);
+    const { error } = await supabase.from("profiles").update(data).eq("user_id", context.userId);
     if (error) throw new Error(error.message);
     return { ok: true };
   });
@@ -498,7 +497,7 @@ export const updateConsent = createServerFn({ method: "POST" })
 /** Marks an alert as read. */
 export const markAlertRead = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input) => z.object({ id: z.string().uuid() }).parse(input))
+  .validator((input) => z.object({ id: z.string().uuid() }).parse(input))
   .handler(async ({ data, context }) => {
     const { supabase } = context;
     const { error } = await supabase

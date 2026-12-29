@@ -11,7 +11,7 @@ const ApplySchema = z.object({
 /** Updates an intervention outcome (Apply / Dismiss / Skip from the UI). */
 export const updateInterventionOutcome = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input) => ApplySchema.parse(input))
+  .validator((input) => ApplySchema.parse(input))
   .handler(async ({ data, context }) => {
     const { supabase } = context;
 

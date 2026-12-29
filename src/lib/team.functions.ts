@@ -20,18 +20,21 @@ export const getTeam = createServerFn({ method: "GET" })
 
     const personIds = (reports ?? []).map((r) => r.id);
     if (personIds.length === 0) {
-      return { manager: me, reports: [] as Array<{
-        id: string;
-        display_name: string | null;
-        email: string | null;
-        role: string | null;
-        consent_level: string;
-        score: number | null;
-        alert_level: string | null;
-        in_flow: boolean | null;
-        computed_at: string | null;
-        unread_alerts: number;
-      }> };
+      return {
+        manager: me,
+        reports: [] as Array<{
+          id: string;
+          display_name: string | null;
+          email: string | null;
+          role: string | null;
+          consent_level: string;
+          score: number | null;
+          alert_level: string | null;
+          in_flow: boolean | null;
+          computed_at: string | null;
+          unread_alerts: number;
+        }>,
+      };
     }
 
     const [{ data: scores }, { data: alerts }] = await Promise.all([
@@ -78,7 +81,7 @@ export const getTeam = createServerFn({ method: "GET" })
 /** Returns detailed metrics, score history, and active signals for a specific direct report. */
 export const getTeammateDetail = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input) => z.object({ teammateId: z.string().uuid() }).parse(input))
+  .validator((input) => z.object({ teammateId: z.string().uuid() }).parse(input))
   .handler(async ({ data, context }) => {
     const { supabase } = context;
     const { teammateId } = data;
@@ -100,7 +103,9 @@ export const getTeammateDetail = createServerFn({ method: "POST" })
     // Fetch 14-day history of scores
     const { data: scores, error: scoresErr } = await supabase
       .from("cl_scores")
-      .select("score, computed_at, alert_level, risk_factors, recommended_interventions, in_flow_state, temporal_score, communication_score, task_switching_score, boundary_score, sentiment_score")
+      .select(
+        "score, computed_at, alert_level, risk_factors, recommended_interventions, in_flow_state, temporal_score, communication_score, task_switching_score, boundary_score, sentiment_score",
+      )
       .eq("person_id", teammateId)
       .order("computed_at", { ascending: false })
       .limit(14);
@@ -147,11 +152,15 @@ export const getTeammateDetail = createServerFn({ method: "POST" })
 
 export const logManagerCheckIn = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input) => z.object({
-    teammateId: z.string().uuid(),
-    feedbackStatus: z.enum(["decreased", "unchanged", "escalating"]),
-    notes: z.string().max(1000).optional(),
-  }).parse(input))
+  .validator((input) =>
+    z
+      .object({
+        teammateId: z.string().uuid(),
+        feedbackStatus: z.enum(["decreased", "unchanged", "escalating"]),
+        notes: z.string().max(1000).optional(),
+      })
+      .parse(input),
+  )
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     const { teammateId, feedbackStatus, notes } = data;
@@ -179,18 +188,17 @@ export const logManagerCheckIn = createServerFn({ method: "POST" })
 
     const clScoreBefore = latestScore ? Number(latestScore.score) : 0;
 
-    const { error: insErr } = await supabase
-      .from("interventions")
-      .insert({
-        person_id: teammateId,
-        triggered_by: "MANAGER",
-        intervention_type: "MANAGER_CHECK_IN",
-        intervention_params: { feedback_status: feedbackStatus, notes: notes || "" },
-        outcome: "SUCCESS",
-        outcome_details: `Manager logged load feedback: ${feedbackStatus}.`,
-        cl_score_before: clScoreBefore,
-        cl_score_after: feedbackStatus === "decreased" ? Math.round(clScoreBefore * 0.9) : clScoreBefore,
-      } as any);
+    const { error: insErr } = await supabase.from("interventions").insert({
+      person_id: teammateId,
+      triggered_by: "MANAGER",
+      intervention_type: "MANAGER_CHECK_IN",
+      intervention_params: { feedback_status: feedbackStatus, notes: notes || "" },
+      outcome: "SUCCESS",
+      outcome_details: `Manager logged load feedback: ${feedbackStatus}.`,
+      cl_score_before: clScoreBefore,
+      cl_score_after:
+        feedbackStatus === "decreased" ? Math.round(clScoreBefore * 0.9) : clScoreBefore,
+    } as any);
 
     if (insErr) throw new Error(`Failed to log check-in: ${insErr.message}`);
 

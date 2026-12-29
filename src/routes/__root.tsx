@@ -32,14 +32,15 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
-  console.error(error);
+function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
+  const normalizedError = error instanceof Error ? error : new Error(String(error));
+  console.error(normalizedError);
   const router = useRouter();
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="font-display text-xl font-semibold">Something went wrong</h1>
-        <p className="mt-2 text-sm text-muted-foreground">{error.message}</p>
+        <p className="mt-2 text-sm text-muted-foreground">{normalizedError.message}</p>
         <button
           onClick={() => {
             router.invalidate();
@@ -66,11 +67,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Real-time cognitive load monitoring and micro-interventions for engineering teams. Prevent burnout, protect flow state.",
       },
       { property: "og:title", content: "Cognitive Load Balancer — protect developer flow" },
-      { property: "og:description", content: "This app loads project files, analyzes developer workflows, and provides personalized recommendations for improved productivity." },
+      {
+        property: "og:description",
+        content:
+          "This app loads project files, analyzes developer workflows, and provides personalized recommendations for improved productivity.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:title", content: "Cognitive Load Balancer — protect developer flow" },
-      { name: "description", content: "This app loads project files, analyzes developer workflows, and provides personalized recommendations for improved productivity." },
-      { name: "twitter:description", content: "This app loads project files, analyzes developer workflows, and provides personalized recommendations for improved productivity." },
+      {
+        name: "description",
+        content:
+          "This app loads project files, analyzes developer workflows, and provides personalized recommendations for improved productivity.",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "This app loads project files, analyzes developer workflows, and provides personalized recommendations for improved productivity.",
+      },
       { name: "twitter:card", content: "summary" },
     ],
     links: [{ rel: "stylesheet", href: appCss }],
@@ -104,8 +117,13 @@ function AuthSync() {
     supabase.auth.getSession().then(({ data }) => {
       if (data.session) ensureProfile().catch(() => {});
     });
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      if (session && (event === "SIGNED_IN" || event === "INITIAL_SESSION" || event === "TOKEN_REFRESHED")) {
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      if (
+        session &&
+        (event === "SIGNED_IN" || event === "INITIAL_SESSION" || event === "TOKEN_REFRESHED")
+      ) {
         ensureProfile()
           .catch(() => {})
           .finally(() => {

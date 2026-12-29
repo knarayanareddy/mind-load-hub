@@ -22,8 +22,7 @@ function SettingsPage() {
   const router = useRouter();
   const { data } = useSuspenseQuery(q);
   const p = data.profile;
-  const defaultName =
-    p?.display_name?.trim() || p?.email?.split("@")[0] || "User";
+  const defaultName = p?.display_name?.trim() || p?.email?.split("@")[0] || "User";
   const [name, setName] = useState(defaultName);
   const [role, setRole] = useState(p?.role?.trim() ?? "");
   const [consent, setConsent] = useState<"MINIMAL" | "BASIC" | "FULL">(
@@ -61,7 +60,12 @@ function SettingsPage() {
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="rl">Role</Label>
-          <Input id="rl" value={role} onChange={(e) => setRole(e.target.value)} placeholder="Engineer, EM, …" />
+          <Input
+            id="rl"
+            value={role}
+            onChange={(e) => setRole(e.target.value)}
+            placeholder="Engineer, EM, …"
+          />
         </div>
       </Card>
 
@@ -72,10 +76,21 @@ function SettingsPage() {
             Controls how much signal your manager can see.
           </p>
         </div>
-        <RadioGroup value={consent} onValueChange={(v) => setConsent(v as "MINIMAL" | "BASIC" | "FULL")}>
+        <RadioGroup
+          value={consent}
+          onValueChange={(v) => setConsent(v as "MINIMAL" | "BASIC" | "FULL")}
+        >
           {[
-            { v: "MINIMAL", t: "Minimal", d: "Only aggregate score visible. No component breakdown shared." },
-            { v: "BASIC", t: "Basic (default)", d: "Score + alert level + risk factors shared with manager." },
+            {
+              v: "MINIMAL",
+              t: "Minimal",
+              d: "Only aggregate score visible. No component breakdown shared.",
+            },
+            {
+              v: "BASIC",
+              t: "Basic (default)",
+              d: "Score + alert level + risk factors shared with manager.",
+            },
             { v: "FULL", t: "Full", d: "All signals visible. Best for proactive interventions." },
           ].map((o) => (
             <label

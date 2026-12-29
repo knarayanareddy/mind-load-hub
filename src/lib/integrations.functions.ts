@@ -117,7 +117,7 @@ export const createWorkspaceToken = createServerFn({ method: "POST" })
     const rawToken = `clb_${crypto.randomBytes(16).toString("hex")}`;
     const hashedToken = crypto.createHash("sha256").update(rawToken).digest("hex");
 
-    const { data, error } = await supabase
+    const { data, error } = (await supabase
       .from("workspace_tokens" as any)
       .insert({
         workspace_id: workspaceId,
@@ -126,7 +126,7 @@ export const createWorkspaceToken = createServerFn({ method: "POST" })
         expires_at: null,
       } as any)
       .select("id")
-      .single() as any;
+      .single()) as any;
 
     if (error) throw new Error(`Failed to create token: ${error.message}`);
 
@@ -138,7 +138,7 @@ export const createWorkspaceToken = createServerFn({ method: "POST" })
 
 export const deleteWorkspaceToken = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input) => z.object({ id: z.string().uuid() }).parse(input))
+  .validator((input) => z.object({ id: z.string().uuid() }).parse(input))
   .handler(async ({ context, data }) => {
     const { supabase, userId } = context;
     const { error } = await supabase

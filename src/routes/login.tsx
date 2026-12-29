@@ -20,7 +20,6 @@ export const Route = createFileRoute("/login")({
   component: LoginPage,
 });
 
-
 function LoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
@@ -54,7 +53,9 @@ function LoginPage() {
   };
 
   const google = async () => {
-    const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin });
+    const r = await lovable.auth.signInWithOAuth("google", {
+      redirect_uri: window.location.origin,
+    });
     if (r.error) {
       toast.error(String(r.error));
       return;
@@ -62,7 +63,6 @@ function LoginPage() {
     if (r.redirected) return;
     router.navigate({ to: "/dashboard" });
   };
-
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -91,11 +91,23 @@ function LoginPage() {
               <form onSubmit={signIn} className="space-y-3">
                 <div className="space-y-1.5">
                   <Label htmlFor="e1">Email</Label>
-                  <Input id="e1" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+                  <Input
+                    id="e1"
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="p1">Password</Label>
-                  <Input id="p1" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} />
+                  <Input
+                    id="p1"
+                    type="password"
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                  />
                 </div>
                 <Button type="submit" className="w-full" disabled={loading}>
                   {loading ? "Signing in…" : "Sign in"}
@@ -111,11 +123,24 @@ function LoginPage() {
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="e2">Email</Label>
-                  <Input id="e2" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+                  <Input
+                    id="e2"
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="p2">Password</Label>
-                  <Input id="p2" type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} />
+                  <Input
+                    id="p2"
+                    type="password"
+                    required
+                    minLength={6}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                  />
                 </div>
                 <Button type="submit" className="w-full" disabled={loading}>
                   {loading ? "Creating…" : "Create account"}

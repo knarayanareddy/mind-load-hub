@@ -32,7 +32,8 @@ function InterventionsPage() {
       });
       qc.invalidateQueries({ queryKey: ["dashboard"] });
     },
-    onError: (e: Error) => toast.error("Couldn't generate recommendations", { description: e.message }),
+    onError: (e: Error) =>
+      toast.error("Couldn't generate recommendations", { description: e.message }),
   });
 
   const actMutation = useMutation({

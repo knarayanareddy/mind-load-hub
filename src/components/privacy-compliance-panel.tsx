@@ -15,9 +15,7 @@ export function PrivacyCompliancePanel() {
         <div className="absolute inset-1.5 rounded-lg border border-white/5 pointer-events-none" />
         <div className="mb-4 flex items-center gap-2">
           <Server className="h-5 w-5 text-sky-400" />
-          <h3 className="font-display text-lg font-semibold text-white">
-            Privacy Architecture
-          </h3>
+          <h3 className="font-display text-lg font-semibold text-white">Privacy Architecture</h3>
           <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-300 ring-1 ring-emerald-500/20">
             <FileCheck className="h-3 w-3" /> SOC 2 Ready
           </span>
@@ -49,15 +47,37 @@ export function PrivacyCompliancePanel() {
 
             {/* Arrow */}
             <div className="flex flex-col items-center justify-center text-white/40 md:w-10">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="hidden md:block">
-                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                className="hidden md:block"
+              >
+                <path
+                  d="M5 12h14M13 6l6 6-6 6"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="block md:hidden rotate-90">
-                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                className="block md:hidden rotate-90"
+              >
+                <path
+                  d="M5 12h14M13 6l6 6-6 6"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
-              <span className="mt-1 text-[10px] uppercase tracking-wide text-white/30">
-                Ingest
-              </span>
+              <span className="mt-1 text-[10px] uppercase tracking-wide text-white/30">Ingest</span>
             </div>
 
             {/* Local Parser */}
@@ -82,11 +102,35 @@ export function PrivacyCompliancePanel() {
 
             {/* Arrow */}
             <div className="flex flex-col items-center justify-center text-white/40 md:w-10">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="hidden md:block">
-                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                className="hidden md:block"
+              >
+                <path
+                  d="M5 12h14M13 6l6 6-6 6"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="block md:hidden rotate-90">
-                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                className="block md:hidden rotate-90"
+              >
+                <path
+                  d="M5 12h14M13 6l6 6-6 6"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
               <span className="mt-1 text-[10px] uppercase tracking-wide text-white/30">
                 Anonymize
@@ -116,15 +160,37 @@ export function PrivacyCompliancePanel() {
 
             {/* Arrow */}
             <div className="flex flex-col items-center justify-center text-white/40 md:w-10">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="hidden md:block">
-                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                className="hidden md:block"
+              >
+                <path
+                  d="M5 12h14M13 6l6 6-6 6"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="block md:hidden rotate-90">
-                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                className="block md:hidden rotate-90"
+              >
+                <path
+                  d="M5 12h14M13 6l6 6-6 6"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
-              <span className="mt-1 text-[10px] uppercase tracking-wide text-white/30">
-                Sync
-              </span>
+              <span className="mt-1 text-[10px] uppercase tracking-wide text-white/30">Sync</span>
             </div>
 
             {/* Cloud DB */}
@@ -220,13 +286,25 @@ export function PrivacyCompliancePanel() {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300">
-                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+                    <svg
+                      className="h-4 w-4"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"
+                      />
                     </svg>
                   </span>
                   <div>
                     <p className="text-sm font-medium">Calendar Tracking</p>
-                    <p className="text-xs text-muted-foreground">Meeting density & focus block analysis</p>
+                    <p className="text-xs text-muted-foreground">
+                      Meeting density & focus block analysis
+                    </p>
                   </div>
                 </div>
                 <Switch checked={calendarEnabled} onCheckedChange={setCalendarEnabled} />
@@ -237,13 +315,25 @@ export function PrivacyCompliancePanel() {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-300">
-                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-3.659 8.25-8.25 8.25S4.5 16.556 4.5 12 8.159 3.75 12.75 3.75 21 7.444 21 12z" />
+                    <svg
+                      className="h-4 w-4"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-3.659 8.25-8.25 8.25S4.5 16.556 4.5 12 8.159 3.75 12.75 3.75 21 7.444 21 12z"
+                      />
                     </svg>
                   </span>
                   <div>
                     <p className="text-sm font-medium">Slack Tracking</p>
-                    <p className="text-xs text-muted-foreground">Interruption rate & response time metrics</p>
+                    <p className="text-xs text-muted-foreground">
+                      Interruption rate & response time metrics
+                    </p>
                   </div>
                 </div>
                 <Switch checked={slackEnabled} onCheckedChange={setSlackEnabled} />
@@ -254,13 +344,25 @@ export function PrivacyCompliancePanel() {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-violet-100 text-violet-700 dark:bg-violet-900/30 dark:text-violet-300">
-                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+                    <svg
+                      className="h-4 w-4"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"
+                      />
                     </svg>
                   </span>
                   <div>
                     <p className="text-sm font-medium">GitHub Tracking</p>
-                    <p className="text-xs text-muted-foreground">PR velocity & commit pattern analysis</p>
+                    <p className="text-xs text-muted-foreground">
+                      PR velocity & commit pattern analysis
+                    </p>
                   </div>
                 </div>
                 <Switch checked={githubEnabled} onCheckedChange={setGithubEnabled} />

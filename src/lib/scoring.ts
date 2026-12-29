@@ -158,8 +158,7 @@ function riskFactors(s: SignalInput): string[] {
   const out: string[] = [];
   if (s.back_to_back_chains >= 3)
     out.push(`${s.back_to_back_chains} back-to-back meetings — no recovery time`);
-  if (s.days_without_break >= 5)
-    out.push(`${s.days_without_break} consecutive high-meeting days`);
+  if (s.days_without_break >= 5) out.push(`${s.days_without_break} consecutive high-meeting days`);
   if (s.sentiment_trend === "DEGRADING")
     out.push("Communication sentiment declining over past week");
   if (s.message_length_trend === "DEGRADING")
@@ -190,7 +189,7 @@ function recommendations(score: number, s: SignalInput): string[] {
 export function computeScore(
   signal: SignalInput,
   history: number[] = [],
-  feedbackStatus?: "decreased" | "unchanged" | "escalating"
+  feedbackStatus?: "decreased" | "unchanged" | "escalating",
 ): ScoreResult {
   const temporal = scoreTemporal(signal);
   const communication = scoreCommunication(signal);

@@ -110,9 +110,7 @@ export function FrictionSandbox() {
   ];
 
   return (
-    <Card
-      className="relative overflow-hidden border border-white/40 bg-gradient-to-br from-white/70 via-white/50 to-primary/5 p-6 shadow-[0_8px_30px_-12px_color-mix(in_oklab,var(--primary)_25%,transparent)] backdrop-blur-xl"
-    >
+    <Card className="relative overflow-hidden border border-white/40 bg-gradient-to-br from-white/70 via-white/50 to-primary/5 p-6 shadow-[0_8px_30px_-12px_color-mix(in_oklab,var(--primary)_25%,transparent)] backdrop-blur-xl">
       {/* gradient border accent */}
       <div
         aria-hidden
@@ -162,9 +160,7 @@ export function FrictionSandbox() {
                   min={0}
                   max={s.max}
                   step={s.max <= 10 ? 1 : 1}
-                  onValueChange={([v]) =>
-                    setInputs((prev) => ({ ...prev, [s.key]: v }))
-                  }
+                  onValueChange={([v]) => setInputs((prev) => ({ ...prev, [s.key]: v }))}
                 />
               </div>
             ))}
@@ -200,10 +196,7 @@ export function FrictionSandbox() {
             {result.risks.length ? (
               <ul className="space-y-1.5 text-sm">
                 {result.risks.map((r, i) => (
-                  <li
-                    key={i}
-                    className="rounded-md bg-[color:var(--load-high)]/8 px-2.5 py-1.5"
-                  >
+                  <li key={i} className="rounded-md bg-[color:var(--load-high)]/8 px-2.5 py-1.5">
                     {r}
                   </li>
                 ))}
