@@ -34,9 +34,7 @@ function SidebarItem({
     <div
       className={cn(
         "flex cursor-default items-center gap-2 rounded-md px-2 py-1.5 text-sm transition-colors",
-        active
-          ? "bg-white/10 text-white"
-          : "text-slate-300 hover:bg-white/5 hover:text-white"
+        active ? "bg-white/10 text-white" : "text-slate-300 hover:bg-white/5 hover:text-white",
       )}
     >
       {icon}
@@ -71,7 +69,10 @@ function SlackMessage({ protected: isProtected }: { protected?: boolean }) {
           <div className="mt-1.5 space-y-2">
             <p className="text-sm leading-relaxed text-slate-200">
               <span className="text-[color:var(--flow)]">✅</span>{" "}
-              <em>Protected Focus block scheduled on your Google Calendar from 2:00 PM - 5:00 PM today. Slack DND enabled. Go build amazing things!</em>
+              <em>
+                Protected Focus block scheduled on your Google Calendar from 2:00 PM - 5:00 PM
+                today. Slack DND enabled. Go build amazing things!
+              </em>
             </p>
           </div>
         </div>
@@ -93,14 +94,16 @@ function SlackMessage({ protected: isProtected }: { protected?: boolean }) {
         <div className="mt-1.5 space-y-3">
           <p className="text-sm leading-relaxed text-slate-200">
             Hey Sarah! I noticed your cognitive load is currently at{" "}
-            <strong className="text-[color:var(--load-critical)]">84 (Critical)</strong>.{" "}
-            You've had 3 back-to-back meetings and sent 15 after-hours Slack messages this week. Let's protect your flow!
+            <strong className="text-[color:var(--load-critical)]">84 (Critical)</strong>. You've had
+            3 back-to-back meetings and sent 15 after-hours Slack messages this week. Let's protect
+            your flow!
           </p>
 
           <div className="rounded-xl border border-[color:var(--flow)]/20 bg-gradient-to-br from-[color:var(--flow)]/10 via-primary/5 to-[color:var(--load-optimal)]/10 p-4">
             <p className="mb-3 text-sm text-slate-200">
               <MessageCircle className="mr-1.5 -mt-0.5 inline h-4 w-4 text-[color:var(--flow)]" />
-              <strong>Recommended action:</strong> Block 2 PM - 5 PM today for focus, auto-reply to new Slack pings, and turn on Do Not Disturb.
+              <strong>Recommended action:</strong> Block 2 PM - 5 PM today for focus, auto-reply to
+              new Slack pings, and turn on Do Not Disturb.
             </p>
             <div className="flex flex-wrap gap-2">
               <Button
@@ -110,7 +113,11 @@ function SlackMessage({ protected: isProtected }: { protected?: boolean }) {
                 <Shield className="h-4 w-4" />
                 Protect My Flow
               </Button>
-              <Button variant="ghost" size="sm" className="text-slate-300 hover:bg-white/5 hover:text-white">
+              <Button
+                variant="ghost"
+                size="sm"
+                className="text-slate-300 hover:bg-white/5 hover:text-white"
+              >
                 <X className="mr-1.5 h-4 w-4" />
                 Dismiss
               </Button>
@@ -159,11 +166,7 @@ export function SlackBotSimulator() {
           </div>
         </div>
         {protectedMode && (
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => setProtectedMode(false)}
-          >
+          <Button variant="outline" size="sm" onClick={() => setProtectedMode(false)}>
             <Check className="mr-2 h-4 w-4" /> Reset
           </Button>
         )}
@@ -278,14 +281,16 @@ export function SlackBotSimulator() {
                     <div className="mt-1.5 space-y-3">
                       <p className="text-sm leading-relaxed text-slate-200">
                         Hey Sarah! I noticed your cognitive load is currently at{" "}
-                        <strong className="text-[color:var(--load-critical)]">84 (Critical)</strong>.{" "}
-                        You've had 3 back-to-back meetings and sent 15 after-hours Slack messages this week. Let's protect your flow!
+                        <strong className="text-[color:var(--load-critical)]">84 (Critical)</strong>
+                        . You've had 3 back-to-back meetings and sent 15 after-hours Slack messages
+                        this week. Let's protect your flow!
                       </p>
 
                       <div className="rounded-xl border border-[color:var(--flow)]/20 bg-gradient-to-br from-[color:var(--flow)]/10 via-primary/5 to-[color:var(--load-optimal)]/10 p-4">
                         <p className="mb-3 text-sm text-slate-200">
                           <MessageCircle className="mr-1.5 -mt-0.5 inline h-4 w-4 text-[color:var(--flow)]" />
-                          <strong>Recommended action:</strong> Block 2 PM - 5 PM today for focus, auto-reply to new Slack pings, and turn on Do Not Disturb.
+                          <strong>Recommended action:</strong> Block 2 PM - 5 PM today for focus,
+                          auto-reply to new Slack pings, and turn on Do Not Disturb.
                         </p>
                         <div className="flex flex-wrap gap-2">
                           <Button

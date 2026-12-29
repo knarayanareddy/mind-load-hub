@@ -3,6 +3,7 @@ import { z } from "zod";
 
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { ensureProfileForUser } from "@/lib/profile.server";
+import { assertRateLimit } from "@/lib/rate-limit.server";
 
 const RecSchema = z.object({
   intervention_type: z.enum([
@@ -15,7 +16,10 @@ const RecSchema = z.object({
     "PR_REVIEW_PAUSE",
   ]),
   rationale: z.string().min(1).max(400),
-  params: z.record(z.string(), z.any()).default({}),
+  params: z
+    .record(z.string().max(64), z.union([z.string().max(300), z.number(), z.boolean()]))
+    .refine((v) => Object.keys(v).length <= 12, "params has too many keys")
+    .default({}),
   priority: z.enum(["LOW", "MEDIUM", "HIGH"]),
 });
 
@@ -32,6 +36,7 @@ export const generateRecommendations = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     const { supabase } = context;
+    assertRateLimit(`ai-recommendations:${context.userId}`, 5, 60_000);
     const apiKey = process.env.LOVABLE_API_KEY;
     if (!apiKey) throw new Error("LOVABLE_API_KEY is not configured");
 
@@ -146,7 +151,8 @@ Recommend interventions.`;
     });
 
     if (!resp.ok) {
-      if (resp.status === 429) throw new Error("Rate limit reached — please try again in a moment.");
+      if (resp.status === 429)
+        throw new Error("Rate limit reached — please try again in a moment.");
       if (resp.status === 402)
         throw new Error("AI credits exhausted — add credits in Settings → Workspace → Usage.");
       const t = await resp.text();

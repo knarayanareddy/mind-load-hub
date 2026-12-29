@@ -1,4 +1,11 @@
-import { Activity, AlertTriangle, Calendar, GitPullRequest, MessageSquare, Moon } from "lucide-react";
+import {
+  Activity,
+  AlertTriangle,
+  Calendar,
+  GitPullRequest,
+  MessageSquare,
+  Moon,
+} from "lucide-react";
 import type { ReactNode } from "react";
 
 import { Card } from "@/components/ui/card";

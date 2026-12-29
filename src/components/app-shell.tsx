@@ -8,8 +8,6 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 
-
-
 const NAV = [
   { to: "/dashboard", label: "Dashboard", icon: Brain },
   { to: "/interventions", label: "Interventions", icon: Sparkles },

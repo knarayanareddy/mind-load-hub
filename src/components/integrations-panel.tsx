@@ -1,6 +1,17 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { Calendar, CheckCircle2, Copy, Github, MessageSquare, Ticket, Key, Trash2, ShieldCheck, AlertCircle } from "lucide-react";
+import {
+  Calendar,
+  CheckCircle2,
+  Copy,
+  Github,
+  MessageSquare,
+  Ticket,
+  Key,
+  Trash2,
+  ShieldCheck,
+  AlertCircle,
+} from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -12,12 +23,17 @@ import {
   getWorkspaceTokens,
   createWorkspaceToken,
   deleteWorkspaceToken,
-  type IngestSource
+  type IngestSource,
 } from "@/lib/integrations.functions";
 
 const META: Record<
   IngestSource,
-  { label: string; icon: typeof Calendar; description: string; samplePayload: Record<string, unknown> }
+  {
+    label: string;
+    icon: typeof Calendar;
+    description: string;
+    samplePayload: Record<string, unknown>;
+  }
 > = {
   slack: {
     label: "Slack",
@@ -114,7 +130,7 @@ export function IntegrationsPanel() {
     },
     onError: (err: any) => {
       toast.error(err.message || "Failed to generate token");
-    }
+    },
   });
 
   const revokeMutation = useMutation({
@@ -125,7 +141,7 @@ export function IntegrationsPanel() {
     },
     onError: (err: any) => {
       toast.error(err.message || "Failed to revoke token");
-    }
+    },
   });
 
   if (isLoading || !data) {
@@ -142,7 +158,9 @@ export function IntegrationsPanel() {
     <Card className="p-6">
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="font-display text-base font-semibold text-slate-100">Connect your data sources</h2>
+          <h2 className="font-display text-base font-semibold text-slate-100">
+            Connect your data sources
+          </h2>
           <p className="text-sm text-muted-foreground">
             Send signed POST requests to these webhooks from Slack, Calendar, GitHub, and Jira to
             populate your real cognitive-load score.
@@ -158,10 +176,16 @@ export function IntegrationsPanel() {
       </div>
 
       <div className="mb-5 rounded-lg border bg-muted/40 p-4">
-        <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1">Security Notice</h4>
+        <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1">
+          Security Notice
+        </h4>
         <p className="text-xs text-muted-foreground leading-relaxed">
-          For security, your shared webhook secret bearer token is not displayed in the dashboard interface. 
-          Admins can configure or view this token by referencing the <code className="font-mono text-[11px] bg-muted px-1 py-0.5 rounded">INGEST_WEBHOOK_SECRET</code> variable inside the environment configuration.
+          For security, your shared webhook secret bearer token is not displayed in the dashboard
+          interface. Admins can configure or view this token by referencing the{" "}
+          <code className="font-mono text-[11px] bg-muted px-1 py-0.5 rounded">
+            INGEST_WEBHOOK_SECRET
+          </code>{" "}
+          variable inside the environment configuration.
         </p>
       </div>
 
@@ -198,7 +222,12 @@ export function IntegrationsPanel() {
                   </p>
                   <div className="flex items-center gap-2 rounded-md bg-muted/60 px-2 py-1.5">
                     <code className="flex-1 truncate font-mono text-xs">{url}</code>
-                    <Button variant="ghost" size="sm" className="h-6 px-2" onClick={() => copy(url, "URL")}>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="h-6 px-2"
+                      onClick={() => copy(url, "URL")}
+                    >
                       <Copy className="h-3 w-3" />
                     </Button>
                   </div>
@@ -234,7 +263,12 @@ export function IntegrationsPanel() {
             <Key className="h-4 w-4 text-primary" /> Workspace Ingestion Tokens (Multi-Tenancy)
           </h3>
           <p className="text-xs text-muted-foreground mt-1">
-            Generate and manage access tokens for this specific workspace (Workspace ID: <code className="font-mono text-xs font-semibold text-slate-350">{data.workspace_id || "default"}</code>). Scoped tokens allow multiple teams to isolate cognitive load telemetry without sharing a global webhook secret.
+            Generate and manage access tokens for this specific workspace (Workspace ID:{" "}
+            <code className="font-mono text-xs font-semibold text-slate-350">
+              {data.workspace_id || "default"}
+            </code>
+            ). Scoped tokens allow multiple teams to isolate cognitive load telemetry without
+            sharing a global webhook secret.
           </p>
         </div>
 
@@ -247,7 +281,9 @@ export function IntegrationsPanel() {
               For security, this token is only shown once and cannot be recovered if lost.
             </p>
             <div className="flex items-center gap-2 rounded bg-muted/60 p-2">
-              <code className="flex-1 font-mono text-xs break-all text-emerald-400 select-all">{newlyCreatedToken}</code>
+              <code className="flex-1 font-mono text-xs break-all text-emerald-400 select-all">
+                {newlyCreatedToken}
+              </code>
               <Button
                 variant="ghost"
                 size="sm"
@@ -266,7 +302,10 @@ export function IntegrationsPanel() {
           ) : tokensQuery.data?.tokens.length === 0 ? (
             <div className="rounded-lg border border-dashed border-border p-6 text-center">
               <AlertCircle className="h-6 w-6 text-muted-foreground opacity-55 mx-auto mb-2" />
-              <p className="text-xs text-muted-foreground">No active workspace tokens. Generate one below to authorize your team's telemetry clients.</p>
+              <p className="text-xs text-muted-foreground">
+                No active workspace tokens. Generate one below to authorize your team's telemetry
+                clients.
+              </p>
             </div>
           ) : (
             <div className="border rounded-xl divide-y bg-card">
@@ -274,8 +313,12 @@ export function IntegrationsPanel() {
                 <div key={tok.id} className="flex items-center justify-between p-3.5 text-xs">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <span className="font-semibold text-slate-300 font-mono">clb_************************</span>
-                      <Badge variant="outline" className="text-[9px] px-1.5 font-normal">Active</Badge>
+                      <span className="font-semibold text-slate-300 font-mono">
+                        clb_************************
+                      </span>
+                      <Badge variant="outline" className="text-[9px] px-1.5 font-normal">
+                        Active
+                      </Badge>
                     </div>
                     <div className="text-[10px] text-muted-foreground">
                       Generated on {new Date(tok.created_at).toLocaleDateString()}
@@ -286,7 +329,11 @@ export function IntegrationsPanel() {
                     size="sm"
                     className="h-7 text-rose-500 hover:text-rose-455 hover:bg-rose-950/15"
                     onClick={() => {
-                      if (confirm("Are you sure you want to revoke this ingestion token? Telemetry clients using this token will fail to authorize immediately.")) {
+                      if (
+                        confirm(
+                          "Are you sure you want to revoke this ingestion token? Telemetry clients using this token will fail to authorize immediately.",
+                        )
+                      ) {
                         revokeMutation.mutate(tok.id);
                       }
                     }}
@@ -310,9 +357,9 @@ export function IntegrationsPanel() {
       </div>
 
       <p className="mt-4 text-xs text-muted-foreground">
-        Tip: use Zapier, n8n, or a small worker to translate native Slack/Calendar/GitHub/Jira events
-        into these payloads. Full OAuth connectors aren't enabled — this webhook contract is the
-        supported integration path.
+        Tip: use Zapier, n8n, or a small worker to translate native Slack/Calendar/GitHub/Jira
+        events into these payloads. Full OAuth connectors aren't enabled — this webhook contract is
+        the supported integration path.
       </p>
     </Card>
   );

@@ -42,14 +42,24 @@ export function RealtimeListener() {
         )
         .on(
           "postgres_changes",
-          { event: "INSERT", schema: "public", table: "interventions", filter: `person_id=eq.${personId}` },
+          {
+            event: "INSERT",
+            schema: "public",
+            table: "interventions",
+            filter: `person_id=eq.${personId}`,
+          },
           () => {
             qc.invalidateQueries({ queryKey: ["dashboard"] });
           },
         )
         .on(
           "postgres_changes",
-          { event: "INSERT", schema: "public", table: "manager_alerts", filter: `person_id=eq.${personId}` },
+          {
+            event: "INSERT",
+            schema: "public",
+            table: "manager_alerts",
+            filter: `person_id=eq.${personId}`,
+          },
           (payload) => {
             qc.invalidateQueries({ queryKey: ["dashboard"] });
             qc.invalidateQueries({ queryKey: ["team"] });

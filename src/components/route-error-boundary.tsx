@@ -42,19 +42,14 @@ function classifyError(message: string): {
   };
 }
 
-export function RouteErrorBoundary({
-  error,
-  reset,
-}: {
-  error: Error;
-  reset: () => void;
-}) {
+export function RouteErrorBoundary({ error, reset }: { error: unknown; reset: () => void }) {
+  const normalizedError = error instanceof Error ? error : new Error(String(error));
   const router = useRouter();
   const queryReset = useQueryErrorResetBoundary();
-  const info = classifyError(error?.message ?? "");
+  const info = classifyError(normalizedError.message);
 
   useEffect(() => {
-    console.error("Route error:", error);
+    console.error("Route error:", normalizedError);
     toast.error(info.toast);
     queryReset.reset();
   }, [error, info.toast, queryReset]);

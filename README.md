@@ -75,7 +75,7 @@ A lightweight Python Slack Bolt socket-mode application. It runs in the backgrou
 - **Routing & State**: [TanStack Start / React Router](https://tanstack.com/router) & [TanStack Query](https://tanstack.com/query)
 - **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
 - **Backend / Database**: [Supabase](https://supabase.com/) (Auth, Postgres DB, Realtime, Webhooks)
-- **Package Manager**: [Bun](https://bun.sh/)
+- **Package Manager**: [Bun](https://bun.sh/) 1.4.4+ (Node.js 22.12+ also supported)
 
 ### Telemetry Bot
 - **Language**: [Python 3.10+](https://www.python.org/)
@@ -98,7 +98,7 @@ A lightweight Python Slack Bolt socket-mode application. It runs in the backgrou
 2. Create a `.env` file in the root directory:
    ```env
    VITE_SUPABASE_URL=your_supabase_project_url
-   VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+   VITE_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
    ```
 
 3. Run the development server:
@@ -110,7 +110,7 @@ A lightweight Python Slack Bolt socket-mode application. It runs in the backgrou
 
 ### 2. Setup the Slack Telemetry Bot
 
-Refer to the [Slack Bot README](file:///Users/macbookprom1pro/.gemini/antigravity/scratch/readme-generator/repos/mind-load-hub/slack-bot/README.md) for full setup instructions, Slack app configurations, and bot scopes.
+Refer to [`slack-bot/README.md`](slack-bot/README.md) for full setup instructions, Slack app configurations, and bot scopes. Copy `slack-bot/.env.example` to `slack-bot/.env`.
 
 1. Navigate to the `slack-bot` directory:
    ```bash
@@ -138,3 +138,24 @@ Detailed mathematical formulas, scoring parameters, and LangGraph state variable
 
 ## License
 Open-source under the MIT License.
+
+---
+
+## Quality checks and security notes
+
+```bash
+bun install
+bun run typecheck
+bun test
+bun run build
+```
+
+The CI workflow runs these checks with SHA-pinned actions on every push and pull
+request. Server functions require a valid Supabase session. Paid AI calls have a
+per-user rate limit. Public ingest webhooks require `Authorization: Bearer` using
+a workspace token (stored hashed) or `INGEST_WEBHOOK_SECRET`; CORS headers are
+only sent when `INGEST_ALLOWED_ORIGIN` is set.
+
+Environment files are not tracked. `VITE_*` values are public browser values;
+keep `SUPABASE_SERVICE_ROLE_KEY`, `INGEST_WEBHOOK_SECRET`, and `LOVABLE_API_KEY`
+server-side only. If a real `.env` was ever committed, rotate those keys.

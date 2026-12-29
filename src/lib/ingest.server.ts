@@ -3,11 +3,14 @@ import { createClient } from "@supabase/supabase-js";
 import { computeScore, type SignalInput } from "@/lib/scoring";
 import type { Database } from "@/integrations/supabase/types";
 
-export const CORS_HEADERS = {
-  "Access-Control-Allow-Origin": "*",
+const allowedOrigin = process.env.INGEST_ALLOWED_ORIGIN;
+
+export const CORS_HEADERS: Record<string, string> = {
+  ...(allowedOrigin ? { "Access-Control-Allow-Origin": allowedOrigin } : {}),
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type, Authorization",
-} as const;
+  Vary: "Origin",
+};
 
 export function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -26,39 +29,59 @@ function adminClient() {
  * Validates the ingest authorization token against either a workspace token or
  * the global shared secret fallback. Returns ok status and resolved workspace_id.
  */
-export async function verifyAuth(request: Request): Promise<{ ok: true; workspace_id: string } | { ok: false; res: Response }> {
+export async function hashToken(token: string): Promise<string> {
+  const data = new TextEncoder().encode(token);
+  const hashBuffer = await globalThis.crypto.subtle.digest("SHA-256", data);
+  return Array.from(new Uint8Array(hashBuffer))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+async function timingSafeStringEqual(a: string, b: string): Promise<boolean> {
+  const [ha, hb] = await Promise.all([hashToken(a), hashToken(b)]);
+  let diff = ha.length ^ hb.length;
+  for (let i = 0; i < Math.max(ha.length, hb.length); i++) {
+    diff |= (ha.charCodeAt(i) || 0) ^ (hb.charCodeAt(i) || 0);
+  }
+  return diff === 0;
+}
+
+export async function verifyAuth(
+  request: Request,
+): Promise<{ ok: true; workspace_id: string } | { ok: false; res: Response }> {
   const auth = request.headers.get("authorization");
   if (!auth || !auth.startsWith("Bearer ")) {
     return { ok: false, res: json({ error: "Unauthorized" }, 401) };
   }
   const token = auth.substring(7).trim();
+  if (!token) {
+    return { ok: false, res: json({ error: "Unauthorized" }, 401) };
+  }
 
-  // Fallback: Check global INGEST_WEBHOOK_SECRET
+  // Fallback: Check global INGEST_WEBHOOK_SECRET with constant-time comparison
   const globalSecret = process.env.INGEST_WEBHOOK_SECRET;
-  if (globalSecret && token === globalSecret) {
+  if (
+    globalSecret &&
+    globalSecret.length >= 16 &&
+    (await timingSafeStringEqual(token, globalSecret))
+  ) {
     return { ok: true, workspace_id: "default" };
   }
 
-  // Hash token to query hashed_token column
-  let hashedToken = "";
+  // Only hashed tokens are accepted; never interpolate raw tokens into filters.
+  let hashedToken: string;
   try {
-    const encoder = new TextEncoder();
-    const data = encoder.encode(token);
-    const hashBuffer = await globalThis.crypto.subtle.digest("SHA-256", data);
-    hashedToken = Array.from(new Uint8Array(hashBuffer))
-      .map((b) => b.toString(16).padStart(2, "0"))
-      .join("");
-  } catch (e) {
-    console.error("Token hashing error, falling back to direct match", e);
+    hashedToken = await hashToken(token);
+  } catch {
+    return { ok: false, res: json({ error: "Unauthorized" }, 401) };
   }
 
   const supabase = adminClient();
-  const query = supabase
+  const { data: tokenData, error } = await supabase
     .from("workspace_tokens" as any)
     .select("workspace_id, expires_at")
-    .or(hashedToken ? `hashed_token.eq.${hashedToken},hashed_token.eq.${token}` : `hashed_token.eq.${token}`);
-
-  const { data: tokenData, error } = await query.maybeSingle();
+    .eq("hashed_token", hashedToken)
+    .maybeSingle();
 
   if (error || !tokenData) {
     return { ok: false, res: json({ error: "Invalid token" }, 401) };
@@ -129,7 +152,7 @@ export async function ingestPartialSignal(opts: {
       console.log(`Claimed unmapped profile ${opts.email} for workspace ${opts.workspace_id}`);
     } else {
       // Lazy auto-provisioning! Create a new Auth user programmatically
-      const tempPassword = Math.random().toString(36).substring(2, 15) + "!";
+      const tempPassword = `${crypto.randomUUID()}${crypto.randomUUID()}!Aa1`;
       const { data: authUser, error: authErr } = await supabase.auth.admin.createUser({
         email: opts.email,
         password: tempPassword,
@@ -221,9 +244,11 @@ export async function ingestPartialSignal(opts: {
         days_without_break: latestDaily.days_without_break ?? 0,
         meetings_after_hours: latestDaily.meetings_after_hours ?? 0,
         avg_response_time_mins: Number(latestDaily.avg_response_time_mins ?? 30),
-        message_length_trend: (latestDaily.message_length_trend as SignalInput["message_length_trend"]) ?? "STABLE",
+        message_length_trend:
+          (latestDaily.message_length_trend as SignalInput["message_length_trend"]) ?? "STABLE",
         sentiment_score: Number(latestDaily.sentiment_score ?? 0),
-        sentiment_trend: (latestDaily.sentiment_trend as SignalInput["sentiment_trend"]) ?? "STABLE",
+        sentiment_trend:
+          (latestDaily.sentiment_trend as SignalInput["sentiment_trend"]) ?? "STABLE",
         messages_after_hours: latestDaily.messages_after_hours ?? 0,
         parallel_open_prs: latestDaily.parallel_open_prs ?? 0,
         avg_tasks_in_progress: Number(latestDaily.avg_tasks_in_progress ?? 0),

@@ -78,10 +78,7 @@ function CalendarColumn({
 
         {/* track */}
         <div className="relative flex-1 rounded-xl border bg-muted/30 p-1">
-          <div
-            className="relative"
-            style={{ height: `${TOTAL_HOURS * 48}px` }}
-          >
+          <div className="relative" style={{ height: `${TOTAL_HOURS * 48}px` }}>
             {/* hour gridlines */}
             {hourLines.slice(0, -1).map((_, i) => (
               <div
